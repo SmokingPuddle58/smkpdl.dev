@@ -27,21 +27,25 @@ const blog = defineCollection({
         heroImage: z.coerce.string().optional(),
         
         // You may put more than 1 tags, but there must be 1 categories only. You can leave all of them as none.
-        category: z.string().optional(),
-        tags: z.string().array().optional(),
+        category: z.string().default(""),
+        tags: z.string().array().default([]),
 
         // deleted: Will not compile and thus will not be able to be reached through any means
         // hidden: Will be compiled, but will not be shown in the archive page. Access through link is still possible
         deleted: z.boolean().default(false),
         hidden: z.boolean().default(false),
 
-        // password: You may optionally string that will be used as password. 
+        // password: You may optionally string that will be used as password. Optionally, on top of that, you can give a hint to all users.
         password: z.string().optional(),
+        hint: z.string().optional(),    
         
         // hideComments: Only available to those who set the Comments to be available. 
         // showToc: Whether to show table of contents. Default is true.
         hideComments: z.boolean().default(false),
         showToc: z.boolean().default(true),
+
+        // author: You may define author over here. The author must be registered over the data folder.
+        author: z.string().array().default([])
     }),
 });
 
