@@ -1,0 +1,13 @@
+---
+import { getCollection } from "astro:content";
+const allBlogPosts = await getCollection("blog");
+
+export function getStaticPaths() {
+    return allBlogPosts.map((blogElement) => {
+        return {
+            params: {slug: blogElement.data.slug},
+            props: {blogElement}
+        }
+    }) 
+}
+---

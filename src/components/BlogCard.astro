@@ -1,9 +1,9 @@
 ---
 const { noImg } = Astro.props;
-const { blogElement } = Astro.props;
-console.log(blogElement);
----
 
+const { blogElement, language } = Astro.props;
+---
+<a href=`/${language}/blog/${blogElement.data.slug}`>
 <div class="flex flex-col items-center w-full dark:text-gray-100 transition-colors text-left">
     <div class="relative rounded-lg border-2 border-gray-200 w-full mt-3 bg-white dark:bg-slate-700 dark:text-gray-100 transition-colors shadow-md">
         {!noImg && (
@@ -252,3 +252,4 @@ console.log(blogElement);
         </div>
     </div>
 </div>
+</a>

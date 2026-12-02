@@ -1,0 +1,27 @@
+---
+import { type CollectionEntry, getCollection, render } from "astro:content";
+import BlogLayout from "../../../layouts/BlogLayout.astro";
+import type { MarkdownHeading } from "astro";
+
+export async function getStaticPaths() {
+    const allBlogPosts = await getCollection("blog");
+    return allBlogPosts
+        .filter((post) => !post.data.deleted)
+        .map((blogElement) => {
+            return {
+                params: { slug: blogElement.data.slug },
+                props: { blogElement },
+            };
+        });
+}
+
+const { blogElement } = Astro.props;
+console.log()
+const { Content } = await render(blogElement);
+const heading = blogElement.rendered?.metadata?.headings ?? []
+---
+
+<BlogLayout>
+    {" "}
+    <Content />
+</BlogLayout>

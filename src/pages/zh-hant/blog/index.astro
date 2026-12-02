@@ -49,6 +49,6 @@ const allBlogPosts = await getCollection("blog");
         </div>
     </div>
     {allBlogPosts.map((blog) => (
-        <BlogCard noImg={true} blogElement={blog}/>
+        <BlogCard language="zh-hant" blogElement={blog} />
     ))}
 </BaseLayout>
