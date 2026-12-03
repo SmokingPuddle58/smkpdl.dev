@@ -2,9 +2,17 @@
 import BaseLayout from "./BaseLayout.astro";
 ---
 
-
 <BaseLayout>
-    <article class="prose max-w-none prose-h1:text-4xl prose-h1:underline prose-h1:decoration-wavy prose-h1:font-bold dark:prose-invert ">
+    <article
+        class="prose max-w-none
+                prose-h1:text-4xl prose-h1:underline prose-h1:font-bold
+                prose-h2:text-3xl prose-h2:underline prose-h2:font-bold
+                prose-h3:text-2xl prose-h3:underline prose-h3:font-bold
+                prose-h4:text-xl prose-h4:underline prose-h4:font-bold
+                prose-h5:text-xl prose-h5:underline prose-h5:font-bold
+                prose-h6:text-xl prose-h6:underline prose-h6:font-bold
+                text-black dark:prose-invert"
+    >
         <slot />
     </article>
 </BaseLayout>
