@@ -3,6 +3,8 @@ import TopBar from "../components/TopBar.astro";
 import BottomBar from "../components/BottomBar.astro";
 import "../styles/global.css";
 import "@fontsource/huninn";
+import { ClientRouter } from "astro:transitions";
+
 const lang = Astro.currentLocale;
 ---
 
@@ -66,34 +68,65 @@ const lang = Astro.currentLocale;
         }
     };
 
+    applyTheme();
     document.addEventListener("astro:after-swap", applyTheme);
 
-    const showHeader = gsap.quickTo("#topbar", "y", {
-        duration: 0.3,
-        ease: "power2.out",
-    });
+    let ctx: gsap.Context | undefined;
+    let listenerController: AbortController | undefined;
 
-    document.addEventListener("astro:page-load", () => {
-        const toggleBtn = document.getElementById("menu-toggle");
-        toggleBtn?.addEventListener("click", () => {
-            showHeader(0);
-        });
+    const initHeaderScroll = () => {
+        ctx?.revert();
+        listenerController?.abort();
 
-        ScrollTrigger.create({
-            trigger: "#smooth-wrapper",
-            start: "300 top",
-            onUpdate: (self) => {
-                const toggle = document.getElementById("menu-toggle");
-                const menuOpen =
-                    toggle?.getAttribute("aria-expanded") === "true";
-                if (menuOpen) return;
+        const topbar = document.getElementById("topbar");
+        if (!topbar) return;
 
-                if (self.direction === 1) {
-                    showHeader(-100);
-                } else if (self.direction === -1) {
+        listenerController = new AbortController();
+        const { signal } = listenerController;
+
+        ctx = gsap.context(() => {
+            const showHeader = gsap.quickTo(topbar, "y", {
+                duration: 0.3,
+                ease: "power2.out",
+            });
+
+            const toggleBtn = document.getElementById("menu-toggle");
+            toggleBtn?.addEventListener(
+                "click",
+                () => {
                     showHeader(0);
-                }
-            },
+                },
+                { signal },
+            );
+
+            const triggerEl =
+                document.getElementById("smooth-wrapper") ??
+                document.documentElement;
+
+            ScrollTrigger.create({
+                trigger: triggerEl,
+                start: "300 top",
+                onUpdate: (self) => {
+                    const menuOpen =
+                        toggleBtn?.getAttribute("aria-expanded") === "true";
+                    if (menuOpen) return;
+
+                    if (self.direction === 1) {
+                        showHeader(-100);
+                    } else if (self.direction === -1) {
+                        showHeader(0);
+                    }
+                },
+            });
+
+            ScrollTrigger.refresh();
         });
+    };
+
+    document.addEventListener("astro:page-load", initHeaderScroll);
+    document.addEventListener("astro:before-swap", () => {
+        ctx?.revert();
+        listenerController?.abort();
     });
 </script>
+<ClientRouter />
